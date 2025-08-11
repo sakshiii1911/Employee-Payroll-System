@@ -50,11 +50,46 @@ class PartTimeEmployee extends Emplaoyee{
 
 class PayrollSystem{
     private ArrayList<Emplaoyee> employeelist;
+    public PayrollSystem(){
+        employeelist = new ArrayList<>();
 
+    }
+    public void addEmployee(Emplaoyee employee){
+        employeelist.add(employee);
+    }
+    public void removeEmployee(int id){
+        Emplaoyee employeeToremove = null;
+        for(Emplaoyee emplaoyee : employeelist){
+            if(emplaoyee.getId()==id){
+                employeeToremove = emplaoyee;
+                break;
+            }
+        }
+        if(employeeToremove != null){
+            employeelist.remove(employeeToremove);
+        }
+    }
+
+    public void displayEmployee(){
+        for(Emplaoyee emplaoyee : employeelist){
+            System.out.println(emplaoyee);
+
+        }
+    }
 }
 
 public class Main{
     public static void main(String[] args) {
-        
+        PayrollSystem payrollSystem = new PayrollSystem();
+        FullTimeEmployee emp1 = new FullTimeEmployee("vikas",1 , 70000);
+        PartTimeEmployee emp2 = new PartTimeEmployee("janvi", 2, 40, 100);
+        payrollSystem.addEmployee(emp1);
+        payrollSystem.addEmployee(emp2);
+        System.out.println("Initail employee details :");
+        payrollSystem.displayEmployee();
+        System.out.println("Removing employees : ");
+        payrollSystem.removeEmployee(2);
+        System.out.println("Remaining employees details : ");
+        payrollSystem.displayEmployee();
     }
 }
